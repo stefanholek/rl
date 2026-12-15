@@ -1,0 +1,26 @@
+name: Verify Lockfile
+
+on:
+  push:
+    branches: [main, workflow]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.number || github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify actions lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
