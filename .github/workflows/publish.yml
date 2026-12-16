@@ -16,7 +16,20 @@ env:
 permissions: {}
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify actions lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
+
   build-wheels:
+    needs: verify
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -49,6 +62,7 @@ jobs:
           path: ./wheelhouse/*.whl
 
   build-sdist:
+    needs: verify
     runs-on: ubuntu-latest
 
     steps:
