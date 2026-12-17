@@ -1,8 +1,6 @@
 name: Wheels
 
 on:
-  #push:
-  #  branches: [main, workflow]
   workflow_dispatch:
 
 concurrency:
